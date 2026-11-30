@@ -1,0 +1,15 @@
+{
+  "appId": "lk.com.uthayamilkproduct.app",
+  "appName": "Uthaya Milk",
+  "webDir": "www",
+  "appendUserAgent": "UthayaMilkApp",
+  "server": {
+    "url": "https://uthayamilkproduct.com.lk",
+    "errorPath": "offline.html",
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#ffffff"
+  }
+}

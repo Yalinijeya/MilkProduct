@@ -129,6 +129,29 @@ This sends `JWT_SECRET`, `ADMIN_USERNAME` and `ADMIN_PASSWORD` (and any WhatsApp
 | Back up all data | `npx wrangler d1 export milkproduct-db --remote --output backup.sql` |
 | Use my own domain (e.g. `uthayamilk.lk`) | Add the domain to Cloudflare, then Workers & Pages → milkproduct → Settings → **Domains & Routes** → Add custom domain |
 
+## Android app (APK)
+
+The `mobile/` folder is a small Android app (made with Capacitor) that opens **https://uthayamilkproduct.com.lk** full screen, with your logo as the app icon.
+Because it shows the live website, **every change to the website, products, prices or opening hours appears in the app automatically**. You don't need a new APK for those.
+
+- Customers download it from the **📱 Download Android app** button at the bottom of the shop
+  (`https://uthayamilkproduct.com.lk/download/uthaya-milk.apk`).
+- On the phone: open the file. If Android asks, allow **"Install unknown apps"** for Chrome or the Files app, then tap **Install**.
+
+**Make a new APK** (only needed if you change the app icon, name or address):
+```powershell
+cd C:\Milk_Product\mobile
+npm install            # first time only
+npm run apk            # builds frontend\public\download\uthaya-milk.apk
+cd ..
+npm run deploy         # publishes it on the website
+```
+Before building, raise `versionCode` (1 → 2 → 3…) and `versionName` in `mobile/android/app/build.gradle`, so phones accept it as an update.
+To change the icon, replace `mobile/assets/logo-source.jpg` and run `npm run icons` first. You need Android Studio installed.
+
+> ⚠️ **Back up the folder `mobile\keystore\`** (for example to a USB stick or Google Drive). It holds the app's signing key and password and is **not** in GitHub.
+> If you lose it, phones will refuse to install a new version over the old app, and every customer would have to uninstall it first.
+
 ## Automatic WhatsApp and email for every new order (optional)
 
 These are **off** now, as they were in the old version. To turn them on:
@@ -190,5 +213,6 @@ C:\Milk_Product
 │   ├── notify.ts           WhatsApp + email notifications
 │   ├── smtp.ts             Sends email
 │   └── ratelimit.ts        Spam protection
-└── frontend/               Angular app (npm run build → frontend/dist)
+├── frontend/               Angular app (npm run build → frontend/dist)
+└── mobile/                 Android app (npm run apk → frontend/public/download/uthaya-milk.apk)
 ```

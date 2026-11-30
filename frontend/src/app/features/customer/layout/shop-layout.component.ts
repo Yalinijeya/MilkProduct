@@ -68,12 +68,22 @@ import { formatDate } from '../../../core/utils/shop-hours';
         </div>
         <p>Free delivery within {{ s.freeKm }} km</p>
       }
+      @if (showAppDownload) {
+        <a href="download/uthaya-milk.apk" download
+           class="mt-3 inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+          <span aria-hidden="true">📱</span> Download Android app
+        </a>
+      }
     </footer>
   `,
 })
 export class ShopLayoutComponent implements OnInit {
   protected readonly cart = inject(CartService);
   protected readonly settings = inject(SettingsService);
+
+  /** Not inside our own Android app (it adds "UthayaMilkApp" to the user agent), and not on an iPhone/iPad. */
+  protected readonly showAppDownload =
+    typeof navigator !== 'undefined' && !/UthayaMilkApp|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
   ngOnInit(): void {
     if (!this.settings.settings()) this.settings.load().subscribe({ error: () => {} });
