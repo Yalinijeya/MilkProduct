@@ -3,9 +3,10 @@
   "private": true,
   "description": "Android app (APK) for the Uthaya Milk Products shop. It opens the live website.",
   "scripts": {
-    "icons": "node scripts/make-icons.mjs && capacitor-assets generate --android",
+    "icons": "node scripts/make-icons.mjs && capacitor-assets generate --android && node scripts/make-admin-icons.mjs",
     "sync": "cap sync android",
-    "apk": "node scripts/build-apk.mjs"
+    "apk": "node scripts/build-apk.mjs",
+    "apk:admin": "node scripts/build-apk.mjs admin"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",

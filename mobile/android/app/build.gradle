@@ -43,6 +43,26 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
+
+    // Two apps from one project:
+    //   shop  = "Uthaya Milk"  → opens the shop   (customers, download button on the website)
+    //   admin = "Uthaya Admin" → opens /admin      (shop owner only, NOT on the website)
+    // The admin app's name, icon and start page are in src/admin/ (made by scripts/build-apk.mjs + make-admin-icons.mjs).
+    flavorDimensions = ["app"]
+    productFlavors {
+        shop {
+            dimension "app"
+            applicationId "lk.com.uthayamilkproduct.app"
+            versionCode 1
+            versionName "1.0"
+        }
+        admin {
+            dimension "app"
+            applicationId "lk.com.uthayamilkproduct.admin"
+            versionCode 1
+            versionName "1.0"
+        }
+    }
 }
 
 repositories {

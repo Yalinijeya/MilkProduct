@@ -11,3 +11,4 @@ frontend/.angular/
 # Android app
 mobile/node_modules/
 mobile/keystore/
+mobile/dist/

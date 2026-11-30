@@ -149,6 +149,17 @@ npm run deploy         # publishes it on the website
 Before building, raise `versionCode` (1 → 2 → 3…) and `versionName` in `mobile/android/app/build.gradle`, so phones accept it as an update.
 To change the icon, replace `mobile/assets/logo-source.jpg` and run `npm run icons` first. You need Android Studio installed.
 
+**Admin app ("Uthaya Admin", for the shop owner only)**
+A second app with a red **ADMIN** icon that opens straight to the admin login (`/admin`). It installs next to the shop app.
+It is **not** on the website. Build it and send the file to the owner's phone yourself (WhatsApp, Google Drive or USB):
+```powershell
+cd C:\Milk_Product\mobile
+npm run apk:admin      # builds mobile\dist\uthaya-milk-admin.apk
+```
+- New orders appear every 10 seconds with a sound, **while the app is open on the screen**. When it is closed or in the background, it doesn't check for orders, so keep the WhatsApp/email notifications on too.
+- The login lasts 12 hours (`JWT_EXPIRES_HOURS` in `wrangler.jsonc`), then you sign in again.
+- For a new admin version, raise the `admin { versionCode … }` numbers in `mobile/android/app/build.gradle`. The shop app uses `shop { … }`.
+
 > ⚠️ **Back up the folder `mobile\keystore\`** (for example to a USB stick or Google Drive). It holds the app's signing key and password and is **not** in GitHub.
 > If you lose it, phones will refuse to install a new version over the old app, and every customer would have to uninstall it first.
 
@@ -214,5 +225,5 @@ C:\Milk_Product
 │   ├── smtp.ts             Sends email
 │   └── ratelimit.ts        Spam protection
 ├── frontend/               Angular app (npm run build → frontend/dist)
-└── mobile/                 Android app (npm run apk → frontend/public/download/uthaya-milk.apk)
+└── mobile/                 Android apps: shop (npm run apk) + admin (npm run apk:admin → mobile/dist/)
 ```

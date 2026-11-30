@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Admin app: these replace the values in src/main/res/values/strings.xml -->
+<resources>
+    <string name="app_name">Uthaya Admin</string>
+    <string name="title_activity_main">Uthaya Admin</string>
+    <string name="package_name">lk.com.uthayamilkproduct.admin</string>
+    <string name="custom_url_scheme">lk.com.uthayamilkproduct.admin</string>
+</resources>
